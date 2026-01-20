@@ -1,13 +1,152 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>Test Page</title>
+  <meta charset="UTF-8">
+  <title>Case Review</title>
+
+  <!-- GOOGLE FONT -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+
+<style>
+:root {
+  --paper: #e7dccb;
+  --ink: #1e1e1e;
+  --muted-ink: #555555;
+  --accent: #8b1e1e;
+  --border: #b9ae9e;
+}
+
+body {
+  margin: 0;
+  padding: 40px;
+  background: #d6d0c6;
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--ink);
+}
+
+.container {
+  max-width: 700px;
+  margin: auto;
+  background:
+    linear-gradient(
+      rgba(255,255,255,0.04),
+      rgba(255,255,255,0.04)
+    ),
+    var(--paper);
+  padding: 40px;
+  border: 1px solid var(--border);
+  position: relative;
+}
+
+.container::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(
+      45deg,
+      rgba(0,0,0,0.015) 0,
+      rgba(0,0,0,0.015) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+  pointer-events: none;
+  opacity: 0.35;
+}
+
+
+.header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.header small {
+  letter-spacing: 2px;
+  color: var(--muted-ink);
+}
+
+h1 {
+  margin: 10px 0;
+  font-size: 22px;
+}
+
+hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 25px 0;
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  margin: 10px 0;
+  font-size: 14px;
+  background: none;
+  border: 1px solid var(--border);
+  cursor: pointer;
+}
+
+button:hover {
+  background: rgba(0,0,0,0.03);
+}
+
+.result {
+  margin-top: 25px;
+  font-weight: bold;
+}
+
+.wrong {
+  color: var(--accent);
+}
+
+.right {
+  color: #2b6b2b;
+}
+
+.footer {
+  margin-top: 40px;
+  font-size: 12px;
+  color: var(--muted-ink);
+  text-align: center;
+}
+</style>
 </head>
 <body>
-  <h1>Case Review</h1>
+<div class="container">
+  <div class="header">
+    <small>CASE REVIEW — STAGE 1</small>
+    <h1>Preliminary Conclusion Required</h1>
+  </div>
 
-  <button onclick="alert('Incorrect. Review the evidence.')">
-    Evidence was lost
-  </button>
+  <hr>
+
+  <p>Based on the materials reviewed, what conclusion can be drawn?</p>
+
+  <button onclick="wrong()">Evidence was misplaced due to clerical error</button>
+  <button onclick="wrong()">Evidence was destroyed during routine handling</button>
+  <button onclick="right()">Evidence was deliberately removed from circulation</button>
+
+  <div id="result" class="result"></div>
+
+  <div class="footer">
+    Archive Interactive • Internal Review Portal
+  </div>
+</div>
+
+<script>
+function wrong() {
+  document.getElementById("result").innerHTML =
+    "<span class='wrong'>Incorrect. Review the evidence and try again.</span>";
+}
+
+function right() {
+  document.getElementById("result").innerHTML =
+    "<span class='right'>Correct. Proceed to Stage 2 and open the next evidence packet.</span>";
+}
+</script>
+
 </body>
 </html>
